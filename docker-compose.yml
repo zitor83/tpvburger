@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: tpvburger-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tpvburger
+      POSTGRES_USER: tpvburger
+      POSTGRES_PASSWORD: tpvburger
+    ports:
+      - "5433:5432"
+    volumes:
+      - tpvburger-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tpvburger -d tpvburger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  tpvburger-data:
