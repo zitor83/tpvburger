@@ -6,6 +6,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * Adaptador que implementa el puerto de usuarios con Spring Data JPA. Solo persiste y mapea
+ * entre entidad y dominio a mano; no toma decisiones de negocio.
+ */
 @Repository
 public class UserRepositoryAdapter implements UserRepository {
 

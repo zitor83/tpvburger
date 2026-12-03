@@ -14,6 +14,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Date;
 
+/**
+ * Emite y valida tokens JWT firmados (HS256) con el usuario y el rol, y una caducidad de 2 horas.
+ * La clave sale de la propiedad {@code jwt.secret}.
+ */
 @Service
 public class JwtService implements TokenProvider {
 
@@ -26,6 +30,9 @@ public class JwtService implements TokenProvider {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
+    /**
+     * Crea un token firmado con el nombre de usuario como sujeto y el rol como claim.
+     */
     @Override
     public String generate(String username, Role role) {
         Date now = new Date();
@@ -43,6 +50,9 @@ public class JwtService implements TokenProvider {
         return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
     }
 
+    /**
+     * Extrae el rol guardado en el token.
+     */
     public static String roleOf(Claims claims) {
         return claims.get(ROLE_CLAIM, String.class);
     }

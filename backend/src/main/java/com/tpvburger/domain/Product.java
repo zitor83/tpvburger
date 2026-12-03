@@ -3,6 +3,9 @@ package com.tpvburger.domain;
 import java.math.BigDecimal;
 
 /**
+ * Producto de la carta. Es inmutable y se valida al construirlo,
+ * de forma que nunca existe un producto con datos inválidos.
+ *
  * @param id puede ser null si el producto aún no se ha persistido
  */
 public record Product(
@@ -14,6 +17,9 @@ public record Product(
         String imageUrl,
         boolean available) {
 
+    /**
+     * Normaliza (trim) y valida los campos; lanza {@link IllegalArgumentException} si alguna regla no se cumple.
+     */
     public Product {
         id = validateOptionalId(id);
         name = validateText(name, "El nombre");

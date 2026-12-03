@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Endpoint público de login. Delega la comprobación de credenciales en {@link AuthService}.
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -18,6 +21,9 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /**
+     * Valida el cuerpo y devuelve el token con el usuario y su rol; credenciales incorrectas dan 401.
+     */
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         LoginResult result = authService.login(request.username(), request.password());

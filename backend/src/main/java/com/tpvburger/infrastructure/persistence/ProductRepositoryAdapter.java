@@ -7,6 +7,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Adaptador que implementa el puerto de productos con Spring Data JPA. Solo persiste y mapea
+ * entre entidad y dominio a mano; no toma decisiones de negocio.
+ */
 @Repository
 public class ProductRepositoryAdapter implements ProductRepository {
 

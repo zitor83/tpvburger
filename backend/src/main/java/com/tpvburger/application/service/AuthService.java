@@ -7,6 +7,9 @@ import com.tpvburger.domain.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+/**
+ * Caso de uso de autenticación: comprueba las credenciales y pide un token al puerto {@link TokenProvider}.
+ */
 @Service
 public class AuthService {
 

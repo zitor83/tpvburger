@@ -3,11 +3,18 @@ package com.tpvburger.domain;
 import java.util.Objects;
 
 /**
+ * Usuario del sistema con credenciales y rol. Se valida al construirlo para que no
+ * existan usuarios sin nombre, sin contraseña o sin rol.
+ *
  * @param id   puede ser null si el usuario aún no se ha persistido
  * @param role obligatorio; no hay rol por defecto
  */
 public record User(Long id, String username, String password, Role role) {
 
+    /**
+     * Valida el id, el nombre, la contraseña y el rol; lanza {@link IllegalArgumentException}
+     * o {@link NullPointerException} si falta o es inválido alguno.
+     */
     public User {
         if (id != null && id <= 0) {
             throw new IllegalArgumentException("El id debe ser mayor que 0");

@@ -5,6 +5,9 @@ import com.tpvburger.domain.Product;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Puerto de persistencia de productos. La capa de aplicación depende de esta interfaz y no de JPA.
+ */
 public interface ProductRepository {
 
     List<Product> findAll();
