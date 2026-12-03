@@ -58,7 +58,8 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+textarea {
   width: 100%;
   padding: 0.75rem;
   font: inherit;
@@ -68,7 +69,8 @@ input {
   border-radius: 8px;
 }
 
-input:focus {
+input:focus,
+textarea:focus {
   outline: 2px solid var(--mustard);
   border-color: var(--mustard);
 }
@@ -164,5 +166,201 @@ input:focus {
 
   .content {
     padding: 2rem;
+  }
+}
+
+/* ---------- Cabecera con usuario ---------- */
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-info {
+  font-weight: 600;
+}
+
+.role {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- Barra de búsqueda y acciones ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.search {
+  flex: 1 1 220px;
+}
+
+/* Botón principal con ancho automático (el .btn-primary base ocupa todo el ancho) */
+.btn-auto {
+  width: auto;
+  margin-top: 0;
+}
+
+.btn-light {
+  color: var(--text);
+  background: #f3e6d2;
+}
+
+/* ---------- Estados de la carta ---------- */
+.status {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.error p {
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Carta por categorías ---------- */
+.category-section {
+  margin-bottom: 2rem;
+}
+
+.category-section h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.3rem;
+  color: var(--ketchup);
+  border-bottom: 3px solid var(--mustard);
+}
+
+/* Una columna en móvil; se reparte en más columnas cuando hay sitio */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(59, 42, 32, 0.06);
+}
+
+.product-card.unavailable {
+  opacity: 0.6;
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #f6e7cf;
+}
+
+/* Respaldo cuando la imagen no carga */
+.product-fallback {
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+}
+
+.product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.product-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.product-description {
+  flex: 1;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.tag {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8a1d10;
+  background: #fde8e4;
+  border-radius: 999px;
+}
+
+/* ---------- Diálogo de alta de producto ---------- */
+.dialog {
+  width: min(92vw, 480px);
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: none;
+  border-radius: var(--radius);
+}
+
+.dialog::backdrop {
+  background: rgba(59, 42, 32, 0.55);
+}
+
+.dialog-body {
+  padding: 1.5rem;
+}
+
+.dialog-body h2 {
+  margin: 0 0 0.5rem;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #8a1d10;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.checkbox-row label {
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .product-grid {
+    gap: 1.25rem;
   }
 }
