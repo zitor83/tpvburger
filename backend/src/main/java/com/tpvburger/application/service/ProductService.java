@@ -2,6 +2,7 @@ package com.tpvburger.application.service;
 
 import com.tpvburger.application.port.ProductRepository;
 import com.tpvburger.domain.Product;
+import com.tpvburger.domain.exception.ProductAlreadyExistsException;
 import com.tpvburger.domain.exception.ProductNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -33,16 +34,22 @@ public class ProductService {
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
-    /** Genera un UUID nuevo; cualquier id que traiga el producto se ignora. */
+    /**
+     * Genera un UUID nuevo (cualquier id que traiga el producto se ignora) y rechaza nombres
+     * ya usados con {@link ProductAlreadyExistsException}.
+     */
     public Product crear(Product product) {
+        ensureNameIsFree(product.name(), null);
         return productRepository.save(withId(product, UUID.randomUUID().toString()));
     }
 
     /**
      * Actualiza un producto existente; comprueba antes que existe para no crear uno nuevo por error.
+     * Puede conservar su propio nombre, pero no usar el de otro producto.
      */
     public Product actualizar(String id, Product product) {
         obtener(id);
+        ensureNameIsFree(product.name(), id);
         return productRepository.save(withId(product, id));
     }
 
@@ -52,6 +59,15 @@ public class ProductService {
     public void eliminar(String id) {
         obtener(id);
         productRepository.deleteById(id);
+    }
+
+    /** Lanza la excepción si otro producto (con id distinto a {@code ownId}) ya usa ese nombre. */
+    private void ensureNameIsFree(String name, String ownId) {
+        productRepository.findByName(name)
+                .filter(existing -> !existing.id().equals(ownId))
+                .ifPresent(existing -> {
+                    throw new ProductAlreadyExistsException(name);
+                });
     }
 
     private static Product withId(Product product, String id) {

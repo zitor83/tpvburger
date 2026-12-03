@@ -1,6 +1,7 @@
 package com.tpvburger.infrastructure.web;
 
 import com.tpvburger.application.exception.InvalidCredentialsException;
+import com.tpvburger.domain.exception.ProductAlreadyExistsException;
 import com.tpvburger.domain.exception.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ProductNotFoundException.class)
     public ResponseEntity<ErrorResponse> productNotFound(ProductNotFoundException ex) {
         return build(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    /** Nombre de producto ya usado: 409. */
+    @ExceptionHandler(ProductAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> productAlreadyExists(ProductAlreadyExistsException ex) {
+        return build(HttpStatus.CONFLICT, ex.getMessage());
     }
 
     /** Fallo de validación del cuerpo: 400 con el mensaje de cada campo erróneo. */

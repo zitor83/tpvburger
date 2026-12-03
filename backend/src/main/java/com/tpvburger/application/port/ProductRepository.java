@@ -14,6 +14,9 @@ public interface ProductRepository {
 
     Optional<Product> findById(String id);
 
+    /** Busca un producto por nombre sin distinguir mayúsculas; el nombre debe llegar ya recortado. */
+    Optional<Product> findByName(String name);
+
     Product save(Product product);
 
     void deleteById(String id);

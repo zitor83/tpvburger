@@ -2,6 +2,9 @@ package com.tpvburger.infrastructure.persistence;
 
 import com.tpvburger.application.port.ProductRepository;
 import com.tpvburger.domain.Product;
+import com.tpvburger.domain.exception.ProductAlreadyExistsException;
+import org.springframework.core.NestedExceptionUtils;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -13,6 +16,9 @@ import java.util.Optional;
  */
 @Repository
 public class ProductRepositoryAdapter implements ProductRepository {
+
+    /** Nombre del índice único de schema.sql sobre LOWER(name); se usa para reconocer su violación. */
+    private static final String NAME_INDEX = "ux_products_name_lower";
 
     private final SpringDataProductRepository jpaRepository;
 
@@ -31,13 +37,35 @@ public class ProductRepositoryAdapter implements ProductRepository {
     }
 
     @Override
+    public Optional<Product> findByName(String name) {
+        return jpaRepository.findByNameIgnoreCase(name).map(this::toDomain);
+    }
+
+    /**
+     * Guarda el producto con flush inmediato, para que una violación del índice único salte aquí
+     * y se traduzca a {@link ProductAlreadyExistsException}. Cualquier otra violación de integridad
+     * (por ejemplo, un texto demasiado largo) se relanza tal cual, para no confundirla con un duplicado.
+     */
+    @Override
     public Product save(Product product) {
-        return toDomain(jpaRepository.save(fromDomain(product)));
+        try {
+            return toDomain(jpaRepository.saveAndFlush(fromDomain(product)));
+        } catch (DataIntegrityViolationException ex) {
+            if (isNameIndexViolation(ex)) {
+                throw new ProductAlreadyExistsException(product.name());
+            }
+            throw ex;
+        }
     }
 
     @Override
     public void deleteById(String id) {
         jpaRepository.deleteById(id);
+    }
+
+    private static boolean isNameIndexViolation(DataIntegrityViolationException ex) {
+        String message = NestedExceptionUtils.getMostSpecificCause(ex).getMessage();
+        return message != null && message.contains(NAME_INDEX);
     }
 
     private Product toDomain(ProductEntity entity) {

@@ -2,6 +2,7 @@ package com.tpvburger.application.service;
 
 import com.tpvburger.application.port.ProductRepository;
 import com.tpvburger.domain.Product;
+import com.tpvburger.domain.exception.ProductAlreadyExistsException;
 import com.tpvburger.domain.exception.ProductNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -46,6 +47,37 @@ class ProductServiceTest {
         assertThat(captor.getValue().id()).isNotBlank();
         assertThat(UUID.fromString(captor.getValue().id())).isNotNull();
         assertThat(created.id()).isEqualTo(captor.getValue().id());
+    }
+
+    @Test
+    void crearConNombreRepetidoLanzaExcepcion() {
+        when(productRepository.findByName("Cheeseburger")).thenReturn(Optional.of(product("otro")));
+
+        assertThatThrownBy(() -> productService.crear(product(null)))
+                .isInstanceOf(ProductAlreadyExistsException.class)
+                .hasMessageContaining("Cheeseburger");
+        verify(productRepository, never()).save(any());
+    }
+
+    @Test
+    void actualizarConElNombreDeOtroProductoLanzaExcepcion() {
+        when(productRepository.findById("abc")).thenReturn(Optional.of(product("abc")));
+        when(productRepository.findByName("Cheeseburger")).thenReturn(Optional.of(product("otro")));
+
+        assertThatThrownBy(() -> productService.actualizar("abc", product(null)))
+                .isInstanceOf(ProductAlreadyExistsException.class);
+        verify(productRepository, never()).save(any());
+    }
+
+    @Test
+    void actualizarConSuPropioNombreFunciona() {
+        when(productRepository.findById("abc")).thenReturn(Optional.of(product("abc")));
+        when(productRepository.findByName("Cheeseburger")).thenReturn(Optional.of(product("abc")));
+        when(productRepository.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Product updated = productService.actualizar("abc", product(null));
+
+        assertThat(updated.id()).isEqualTo("abc");
     }
 
     @Test

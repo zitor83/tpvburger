@@ -14,3 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     role VARCHAR(50) NOT NULL
 );
+
+-- Segunda barrera frente a nombres duplicados (peticiones simultáneas que pasen la comprobación del servicio).
+-- El adaptador de persistencia reconoce este nombre para traducir la violación a ProductAlreadyExistsException.
+CREATE UNIQUE INDEX IF NOT EXISTS ux_products_name_lower ON products (LOWER(name));

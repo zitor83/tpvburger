@@ -41,8 +41,12 @@ class ProductControllerTest {
     }
 
     private String productJson(BigDecimal price) throws Exception {
+        return productJson("Veggie", price);
+    }
+
+    private String productJson(String name, BigDecimal price) throws Exception {
         return objectMapper.writeValueAsString(new ProductRequest(
-                "Veggie", price, "Hamburguesas", "Burger vegetal", "/img/veggie.jpg", true));
+                name, price, "Hamburguesas", "Burger vegetal", "/img/veggie.jpg", true));
     }
 
     @Test
@@ -73,6 +77,18 @@ class ProductControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNotEmpty())
                 .andExpect(jsonPath("$.name").value("Veggie"));
+    }
+
+    @Test
+    void crearConNombreRepetidoDevuelve409() throws Exception {
+        // "Cheeseburger" ya existe en data.sql; cambia mayúsculas y añade espacios para comprobar ambas cosas.
+        mockMvc.perform(post("/api/products")
+                        .header("Authorization", "Bearer " + tokenOf("admin", "admin123"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(productJson("  CHEESEBURGER ", new BigDecimal("9.00"))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.message", containsString("Ya existe un producto con el nombre")));
     }
 
     @Test
