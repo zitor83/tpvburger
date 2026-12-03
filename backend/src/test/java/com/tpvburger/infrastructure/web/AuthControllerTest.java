@@ -9,7 +9,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -68,9 +67,7 @@ class AuthControllerTest {
         JsonNode json = objectMapper.readTree(response);
         String token = json.get("token").asText();
 
-        // No hay controlador de productos todavía: autenticado deja de ser 401 (aquí 404).
-        int status = mockMvc.perform(get("/api/products").header("Authorization", "Bearer " + token))
-                .andReturn().getResponse().getStatus();
-        assertThat(status).isNotEqualTo(401).isNotEqualTo(403);
+        mockMvc.perform(get("/api/products").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
     }
 }
