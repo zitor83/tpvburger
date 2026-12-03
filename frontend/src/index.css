@@ -1,0 +1,168 @@
+/* Paleta cálida de hamburguesería: kétchup, mostaza y pan tostado sobre fondo crema. */
+:root {
+  --bg: #fff6e8;
+  --surface: #ffffff;
+  --text: #3b2a20;
+  --muted: #7a6455;
+  --ketchup: #c8321e;
+  --ketchup-dark: #a82716;
+  --mustard: #f2b134;
+  --border: #ecd9bf;
+  --radius: 12px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ketchup);
+}
+
+.subtitle {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+/* Tarjeta blanca con borde suave */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(59, 42, 32, 0.08);
+}
+
+/* ---------- Formulario ---------- */
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: #fffdf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+input:focus {
+  outline: 2px solid var(--mustard);
+  border-color: var(--mustard);
+}
+
+.error {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.75rem;
+  color: #8a1d10;
+  background: #fde8e4;
+  border: 1px solid #f3b8ae;
+  border-radius: 8px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 1.5rem;
+  color: #fff;
+  background: var(--ketchup);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--ketchup-dark);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--mustard);
+}
+
+.btn-secondary:hover {
+  filter: brightness(0.95);
+}
+
+/* ---------- Página de login ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-card h1 {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.login-card .subtitle {
+  text-align: center;
+}
+
+/* ---------- Página de la carta (provisional) ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 3px solid var(--mustard);
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Pantallas pequeñas: más aire en escritorio, menos en móvil */
+@media (min-width: 640px) {
+  .topbar {
+    padding: 0.75rem 2rem;
+  }
+
+  .content {
+    padding: 2rem;
+  }
+}
