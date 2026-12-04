@@ -20,11 +20,13 @@ El backend sigue una arquitectura hexagonal con tres capas: `domain` (modelos y 
 - Java 21
 - Maven
 - Node.js con npm (20.19 o superior, o 22.12 o superior, por Vite)
-- Docker
+- Docker (en Windows, Docker Desktop abierto y en marcha antes de arrancar la base de datos)
 
 ## Cómo arrancarlo
 
 ### 1. Base de datos
+
+Antes de arrancar la base de datos hay que tener Docker Desktop abierto y en marcha (en Windows, esperar a que indique que el motor está funcionando); si no, el comando `docker compose up -d` falla porque no puede conectar con Docker.
 
 Desde la raíz del repositorio:
 
