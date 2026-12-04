@@ -5,7 +5,7 @@ import { useAuth } from '../auth/useAuth'
 import { Logo } from '../components/Logo'
 import { ProductCard } from '../components/ProductCard'
 import { ProductFormDialog } from '../components/ProductFormDialog'
-import { filterProducts, groupByCategory } from '../utils/menu'
+import { canonicalCategory, filterGroups, groupByCategory } from '../utils/menu'
 
 /** Carta del restaurante: productos agrupados por categoría, con buscador y, para ADMIN, alta de productos. */
 export function MenuPage() {
@@ -45,8 +45,10 @@ export function MenuPage() {
     }
   }, [reloadKey])
 
-  const groups = useMemo(() => groupByCategory(filterProducts(products, query)), [products, query])
-  const categories = useMemo(() => groupByCategory(products).map((g) => g.category), [products])
+  // Se agrupa la carta completa y se filtra después, para que el título de cada sección no cambie al buscar.
+  const allGroups = useMemo(() => groupByCategory(products), [products])
+  const groups = useMemo(() => filterGroups(allGroups, query), [allGroups, query])
+  const categories = useMemo(() => allGroups.map((g) => g.category), [allGroups])
 
   function handleCreated() {
     setShowForm(false)
@@ -122,7 +124,13 @@ export function MenuPage() {
       </main>
 
       {showForm && (
-        <ProductFormDialog categories={categories} onClose={() => setShowForm(false)} onCreated={handleCreated} />
+        <ProductFormDialog
+          categories={categories}
+          // Si la categoría escrita ya existe con otra escritura, se guarda la existente.
+          resolveCategory={(typed) => canonicalCategory(allGroups, typed)}
+          onClose={() => setShowForm(false)}
+          onCreated={handleCreated}
+        />
       )}
     </>
   )

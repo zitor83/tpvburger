@@ -5,6 +5,8 @@ import { ApiError } from '../api/client'
 interface Props {
   /** Categorías existentes, para sugerirlas y evitar duplicados por erratas. */
   categories: string[]
+  /** Convierte la categoría escrita en la que se guarda (la existente si coincide con alguna). */
+  resolveCategory: (typed: string) => string
   onClose: () => void
   /** Se llama tras crear el producto, para que la carta se recargue. */
   onCreated: () => void
@@ -44,7 +46,7 @@ function validate(values: FormValues): FormErrors {
 }
 
 /** Diálogo modal (elemento <dialog> nativo) con el formulario de alta de producto. */
-export function ProductFormDialog({ categories, onClose, onCreated }: Props) {
+export function ProductFormDialog({ categories, resolveCategory, onClose, onCreated }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [values, setValues] = useState<FormValues>({
     name: '',
@@ -83,7 +85,7 @@ export function ProductFormDialog({ categories, onClose, onCreated }: Props) {
         name: values.name.trim(),
         description: values.description.trim(),
         price: Number(values.price),
-        category: values.category.trim(),
+        category: resolveCategory(values.category),
         imageUrl: values.imageUrl.trim(),
         available: values.available,
       })
