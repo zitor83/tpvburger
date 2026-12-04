@@ -113,6 +113,8 @@ Desde ese momento, Swagger envía el token en todas las peticiones. El token cad
 
 ## Tests
 
+### Backend
+
 Desde `backend/`:
 
 ```bash
@@ -120,6 +122,16 @@ mvn test
 ```
 
 Los tests de integración usan la base de datos real, así que **necesitan el contenedor de Docker arrancado** (`docker compose up -d`). Son transaccionales: no dejan datos en la base de datos.
+
+### Frontend
+
+Desde `frontend/` (tras `npm install`):
+
+```bash
+npm test
+```
+
+Se ejecutan con Vitest y React Testing Library, y **no necesitan el backend ni la base de datos**: el acceso a la API se simula. Cubren la lógica de la carta (agrupar por categoría, ordenar y buscar), la ruta protegida y el cliente de la API (tratamiento del 401).
 
 ## Estructura de carpetas
 
