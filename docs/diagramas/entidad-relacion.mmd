@@ -1,0 +1,16 @@
+erDiagram
+    USERS {
+        bigserial id PK
+        varchar username UK "único, no nulo"
+        varchar password "hash BCrypt"
+        varchar role "ADMIN o CAMARERO"
+    }
+    PRODUCTS {
+        varchar36 id PK "UUID"
+        varchar name UK "único sin distinguir mayúsculas"
+        varchar description
+        numeric price "NUMERIC(19,2)"
+        varchar category
+        varchar image_url
+        boolean available
+    }

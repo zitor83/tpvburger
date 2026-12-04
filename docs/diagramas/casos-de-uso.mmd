@@ -1,0 +1,28 @@
+flowchart LR
+    camarero(["Camarero"])
+    encargado(["Encargado (ADMIN)"])
+
+    subgraph TPV["TPVBurger · Incremento 1"]
+        direction TB
+        login["Iniciar sesión"]
+        sesion["Mantener la sesión"]
+        logout["Cerrar sesión"]
+        carta["Ver la carta por categorías"]
+        buscar["Buscar un producto"]
+        alta["Dar de alta un producto"]
+    end
+
+    camarero --- login
+    camarero --- logout
+    camarero --- carta
+    encargado --- alta
+    encargado -. "también puede" .-> camarero
+
+    login -. "«include»" .-> sesion
+    carta -. "«extend»" .-> buscar
+    alta -. "«include»" .-> login
+
+    classDef actor fill:#fff3e0,stroke:#c0392b,stroke-width:2px,color:#3b2314
+    classDef caso fill:#ffffff,stroke:#e0a82e,stroke-width:1.5px,color:#3b2314
+    class camarero,encargado actor
+    class login,sesion,logout,carta,buscar,alta caso

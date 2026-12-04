@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor U as Usuario
+    participant F as Frontend<br/>(LoginPage)
+    participant C as AuthController
+    participant S as AuthService
+    participant R as UserRepository
+    participant T as TokenProvider<br/>(JwtService)
+    participant DB as PostgreSQL
+
+    U->>F: Usuario y contraseña
+    F->>C: POST /api/auth/login
+    C->>S: login(username, password)
+    S->>R: findByUsername(username)
+    R->>DB: SELECT en users
+    DB-->>R: fila del usuario
+    R-->>S: User
+
+    alt BCrypt coincide
+        S->>T: generate(username, role)
+        T-->>S: token JWT de 2 horas
+        S-->>C: LoginResult
+        C-->>F: 200 {token, username, role}
+        F->>F: Guarda la sesión en localStorage
+        F-->>U: Redirige a /carta
+    else usuario inexistente o contraseña incorrecta
+        S-->>C: InvalidCredentialsException
+        C-->>F: 401 {status, message}
+        F-->>U: «Credenciales incorrectas»
+    end
+
+    Note over F,T: Después, cada petición lleva Authorization: Bearer token<br/>y JwtAuthenticationFilter lo valida antes del controlador

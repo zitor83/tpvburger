@@ -1,0 +1,49 @@
+flowchart TB
+    front["Frontend<br/>React + TypeScript"]
+
+    subgraph INFRA["infrastructure · adaptadores"]
+        direction LR
+        subgraph ENT["entrada"]
+            filtro["JwtAuthenticationFilter"]
+            ctrlA["AuthController"]
+            ctrlP["ProductController"]
+        end
+        subgraph SAL["salida"]
+            jwt["JwtService"]
+            adP["ProductRepositoryAdapter"]
+            adU["UserRepositoryAdapter"]
+        end
+    end
+
+    subgraph APP["application · casos de uso y puertos"]
+        direction LR
+        svcA["AuthService"]
+        svcP["ProductService"]
+        pT(["TokenProvider"])
+        pP(["ProductRepository"])
+        pU(["UserRepository"])
+    end
+
+    subgraph DOM["domain"]
+        modelos["Product · User · Role<br/>ProductNotFoundException · ProductAlreadyExistsException"]
+    end
+
+    bd[("PostgreSQL 16")]
+
+    front -- "HTTP + JSON, Bearer JWT" --> filtro
+    filtro --> ctrlA
+    filtro --> ctrlP
+    ctrlA --> svcA
+    ctrlP --> svcP
+    svcA --> pT
+    svcA --> pU
+    svcP --> pP
+    jwt -. "implementa" .-> pT
+    adU -. "implementa" .-> pU
+    adP -. "implementa" .-> pP
+    adP --> bd
+    adU --> bd
+    APP --> DOM
+
+    classDef puerto fill:#fde8e4,stroke:#c0392b,color:#3b2314
+    class pT,pP,pU puerto
