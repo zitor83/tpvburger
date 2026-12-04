@@ -22,3 +22,16 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+
+# Compilados, dependencias y entorno (la raíz no los genera, pero así quedan cubiertos
+# si aparecen aquí; backend/ y frontend/ tienen además su propio .gitignore)
+target/
+node_modules/
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
